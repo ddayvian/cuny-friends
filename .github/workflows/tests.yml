@@ -1,0 +1,22 @@
+name: Automated Tests
+
+on: [push, pull_request]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install backend dependencies
+        run: cd backend && npm install
+      
+      - name: Run backend tests
+        run: cd backend && npm test -- --coverage
+      
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
